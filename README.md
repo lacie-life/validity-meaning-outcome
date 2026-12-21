@@ -51,7 +51,7 @@ Decoding is constrained by the grammar of this language. Each sample is then che
 
 ## Benchmark
 
-![Workcell plan and person behaviours](media/workcell-plan.png)
+![Workcell plan and person behaviours](media/robotic_PNG.png)
 
 The robot works at a kitchen counter with a shared work area in front of the preparation station. A scripted person walks between a point inside the area and a point outside it. Each command runs with six seeded people, two from each of three behaviours:
 
