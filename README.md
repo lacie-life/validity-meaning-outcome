@@ -1,6 +1,6 @@
 # Validity, Meaning and Outcome
 
-Demo and overview for the paper *Validity, Meaning and Outcome: Evaluating Language-Specified Manipulation in Shared Human-Robot Workspaces*.
+Demo and overview for the paper *Semantic Reliability of Language-to-Temporal-Logic Translation for Robotic Manipulation in Shared Human-Robot Workspaces*.
 
 A language model can turn an instruction such as *"wait until I have left the counter"* into a temporal-logic specification that a robot plans and monitors against. The specification can parse and still mean something else, and in a shared workspace the difference may only show when the person happens to come back at the wrong moment. The paper evaluates each command at three levels:
 
@@ -70,7 +70,7 @@ A wrong specification often still holds when the person stays away, so the three
 
 Prompts, examples and checks were designed on Kitchen-Template. The other three sets are used for evaluation only.
 
-**Models.** Twelve models from seven families. Nine are small enough for robot-class accelerators: Qwen3-VL 2B, 4B, 8B and 30B-A3B, InternVL3.5-8B, Gemma-3-12B, Phi-4-mini, Granite-3.3-8B and Llama-3.1-8B. Three larger models serve as off-board references: Mistral-Small-3.2-24B, Gemma-3-27B and Qwen2.5-VL-32B. The nine on-board models are also evaluated with 4-bit GPTQ weights.
+**Models.** Twelve models from seven families. Nine are small enough for robot-class accelerators: Qwen3-VL 2B, 4B, 8B and 30B-A3B, InternVL3.5-8B, Gemma-3-12B, Phi-4-mini, Granite-3.3-8B and Llama-3.1-8B. Three larger models serve as off-board references: Mistral-Small-3.2-24B, Gemma-3-27B and Qwen2.5-VL-32B. The nine on-board models are also evaluated with 4-bit GPTQ weights, on an RTX 4090 and on a Jetson AGX Orin 64GB module.
 
 **Baselines.** LLM+P (goal only, a planner does the rest), NL2LTL (direct LTLf), SELP (equivalence voting over grammar-constrained samples), SayCan-style step selection, Safety Chip (step selection with an LTLf monitor) and Code as Policies. Every specification method runs on the same planner, monitor, shield and barrier filter, so differences in outcome come from the specification.
 
@@ -84,6 +84,7 @@ Prompts, examples and checks were designed on Kitchen-Template. The other three 
 - Under the full pipeline, 65% of the episodes run from this model's incorrect specifications still satisfied the intended one. Unsafe releases from such errors occurred only when the person returned or arrived late.
 - The full pipeline significantly raised episode satisfaction over direct temporal-logic translation for ten of twelve models, and the release shield reduced unsafe releases for ten with the formula held fixed.
 - With occupancy read from camera images, thresholding the model's score released fruit beside the person in 18 of 36 camera-model conditions. The one-sided conformal rule brought this down to six, with a median completion of 0.975.
+- On the Jetson AGX Orin 64GB, the full pipeline took 2.9 to 7.2 s per command for eight of the on-board models (21 s for Phi-4-mini) at 34 to 44 W. Kitchen-Template correctness differed from the same weights on an RTX 4090 by 0.02 on average.
 
 ## Code and data
 
